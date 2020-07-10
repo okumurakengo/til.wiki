@@ -85,3 +85,34 @@ https://symfony.com/doc/current/doctrine.html
   - Registry→ EntityManager→Repository→select→update
 - 削除　
   - Registry→ EntityManager→Repository→select→delete
+
+---
+
+```php
+        /** @var \Doctrine\Bundle\DoctrineBundle\Registry $registry */
+        $registry = $this->getDoctrine();
+        /** @var \App\Repository\ProductRepository $productRepository */
+        $productRepository = $registry->getRepository(Product::class);
+
+        /** @var Product[] $products */
+        $products = $productRepository->findAllGreaterThanPrise(1500);
+
+
+
+    public function findAllGreaterThanPrise(int $prise): array
+    {
+        /** @var \Doctrine\ORM\EntityManager $entityManager */
+        $entityManager = $this->getEntityManager();
+
+        /** @var \Doctrine\ORM\Query $query */
+        $query = $entityManager->createQuery(
+            'SELECT p
+            FROM App\Entity\Product p
+            WHERE p.prise > :prise
+            ORDER BY p.prise ASC'
+        )->setParameter('prise', $prise);
+
+        // returns an array of Product objects
+        return $query->getResult();
+    }
+```
