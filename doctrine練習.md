@@ -135,4 +135,26 @@ https://symfony.com/doc/current/doctrine.html
 
         return $query->execute();
     }
+
+    // ...
+
+    public function findAllGreaterThanPrise(int $prise): array
+    {
+        /** @var \Doctrine\ORM\EntityManager $entityManager */
+        $entityManager = $this->getEntityManager();
+        /** @var \Doctrine\DBAL\Connection $conn */
+        $conn = $entityManager->getConnection();
+
+        $sql = '
+            SELECT * FROM product p
+            WHERE p.prise > :prise
+            ORDER BY p.prise ASC
+            ';
+        /** @var \Doctrine\DBAL\Statement $stmt */
+        $stmt = $conn->prepare($sql);
+        $stmt->execute(['prise' => $prise]);
+
+        // returns an array of arrays (i.e. a raw data set)
+        return $stmt->fetchAll();
+    }
 ```
