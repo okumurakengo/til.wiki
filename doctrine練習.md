@@ -19,7 +19,7 @@ https://symfony.com/doc/current/doctrine.html
         $entityManager->flush();
 ```
 
-- select limit 1
+- select
 
 ```php
         /** @var \Doctrine\Bundle\DoctrineBundle\Registry $registry */
@@ -41,4 +41,16 @@ https://symfony.com/doc/current/doctrine.html
         $products = $productRepository->findAll();
 ```
 
+- update
 
+```php
+        /** @var \Doctrine\Bundle\DoctrineBundle\Registry $registry */
+        $registry = $this->getDoctrine();
+        /** @var \Doctrine\ORM\EntityManager $entityManager */
+        $entityManager = $registry->getManager();
+        /** @var \App\Repository\ProductRepository $productRepository */
+        $productRepository = $entityManager->getRepository(Product::class);
+
+        $product->setName('New product name!!!');
+        $entityManager->flush();
+```
