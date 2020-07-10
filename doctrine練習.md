@@ -30,6 +30,15 @@ https://symfony.com/doc/current/doctrine.html
         // \Doctrine\ORM\EntityRepository::find
         /** @var Product|null $product */
         $product = $productRepository->find($id);
+
+        /** @var Product|null $product */
+        $product = $productRepository->findOneBy(['name' => 'Keyboard']);
+
+        /** @var Product[] $products */
+        $products = $productRepository->findBy(['name' => 'Keyboard']);
+
+        /** @var Product[] $products */
+        $products = $productRepository->findAll();
 ```
 
 
