@@ -18,3 +18,18 @@ https://symfony.com/doc/current/doctrine.html
         // \Doctrine\ORM\EntityManager::flush
         $entityManager->flush();
 ```
+
+- select limit 1
+
+```php
+        /** @var \Doctrine\Bundle\DoctrineBundle\Registry $registry */
+        $registry = $this->getDoctrine();
+        /** @var \App\Repository\ProductRepository $productRepository */
+        $productRepository = $registry->getRepository(Product::class);
+
+        // \Doctrine\ORM\EntityRepository::find
+        /** @var Product|null $product */
+        $product = $productRepository->find($id);
+```
+
+
