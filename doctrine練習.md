@@ -57,3 +57,20 @@ https://symfony.com/doc/current/doctrine.html
 
         $entityManager->flush();
 ```
+
+- delete
+
+```php
+        /** @var \Doctrine\Bundle\DoctrineBundle\Registry $registry */
+        $registry = $this->getDoctrine();
+        /** @var \Doctrine\ORM\EntityManager $entityManager */
+        $entityManager = $registry->getManager();
+        /** @var \App\Repository\ProductRepository $productRepository */
+        $productRepository = $entityManager->getRepository(Product::class);
+
+        /** @var Product|null $product */
+        $product = $productRepository->find($id);
+        $entityManager->remove($product);
+
+        $entityManager->flush();
+```
