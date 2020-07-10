@@ -158,3 +158,10 @@ https://symfony.com/doc/current/doctrine.html
         return $stmt->fetchAll();
     }
 ```
+
+```
+Registry
+  └ -> ProductRepository::getEntityManager() -> EntityManager::createQuery() -> Query::getResult() -> Product[]
+  └ -> ProductRepository::createQueryBuilder() -> QueryBuilder::getQuery() -> Query::execute() -> Product[]
+  └ -> ProductRepository::getEntityManager() -> EntityManager::getConnection() -> Connection::prepare() -> Statement::fetchAll() -> Product[]
+```
