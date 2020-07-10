@@ -118,6 +118,8 @@ https://symfony.com/doc/current/doctrine.html
 
     // ---
 
+    public function findAllGreaterThanPrise(int $prise, $includeUnavailableProducts = true): array
+    {
         /** @var \Doctrine\ORM\QueryBuilder $qb */
         $qb = $this->createQueryBuilder('p')
             ->where('p.prise > :prise')
@@ -132,4 +134,5 @@ https://symfony.com/doc/current/doctrine.html
         $query = $qb->getQuery();
 
         return $query->execute();
+    }
 ```
