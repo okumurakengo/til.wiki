@@ -74,3 +74,17 @@ https://symfony.com/doc/current/doctrine.html
 
         $entityManager->flush();
 ```
+
+---
+
+insert
+Registry→ EntityManager→insert
+
+selectだけしたいときは、
+Registry→Repository→select
+
+更新したいときは
+Registry→ EntityManager→Repository→select→update
+
+削除　
+Registry→ EntityManager→Repository→select→delete
