@@ -51,6 +51,9 @@ https://symfony.com/doc/current/doctrine.html
         /** @var \App\Repository\ProductRepository $productRepository */
         $productRepository = $entityManager->getRepository(Product::class);
 
+        /** @var Product|null $product */
+        $product = $productRepository->find($id);
         $product->setName('New product name!!!');
+
         $entityManager->flush();
 ```
