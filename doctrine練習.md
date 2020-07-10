@@ -77,14 +77,11 @@ https://symfony.com/doc/current/doctrine.html
 
 ---
 
-insert
-Registry→ EntityManager→insert
-
-selectだけしたいときは、
-Registry→Repository→select
-
-更新したいときは
-Registry→ EntityManager→Repository→select→update
-
-削除　
-Registry→ EntityManager→Repository→select→delete
+- insert
+  - Registry→ EntityManager→insert
+- selectだけしたいときは、
+  - Registry→Repository→select
+- 更新したいときは
+  - Registry→ EntityManager→Repository→select→update
+- 削除　
+  - Registry→ EntityManager→Repository→select→delete
