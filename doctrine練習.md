@@ -115,4 +115,21 @@ https://symfony.com/doc/current/doctrine.html
         // returns an array of Product objects
         return $query->getResult();
     }
+
+    // ---
+
+        /** @var \Doctrine\ORM\QueryBuilder $qb */
+        $qb = $this->createQueryBuilder('p')
+            ->where('p.prise > :prise')
+            ->setParameter('prise', $prise)
+            ->orderBy('p.prise', 'ASC');
+
+        if (!$includeUnavailableProducts) {
+            $qb->andWhere('p.available = TRUE');
+        }
+
+        /** @var \Doctrine\ORM\Query $query */
+        $query = $qb->getQuery();
+
+        return $query->execute();
 ```
