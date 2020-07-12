@@ -215,7 +215,7 @@ Jul 12 17:16:00 vagrant systemd[1]: Starting A high performance web server and a
 Jul 12 17:16:00 vagrant systemd[1]: Started A high performance web server and a reverse proxy server.
 ```
 
-```
+```console
 vagrant@vagrant:~$ sudo vim /etc/nginx/fastcgi_params
 
 fastcgi_param  QUERY_STRING       $query_string;
@@ -248,4 +248,31 @@ vagrant@vagrant:~$ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 vagrant@vagrant:~$ sudo service nginx restart
+
+vagrant@vagrant:~$ sudo vim /etc/nginx/sites-available/default 
+```
+
+```diff
+-        index index.html index.htm index.nginx-debian.html;
++        index index.php index.html index.htm index.nginx-debian.html;
+```
+
+```diff
+-        #location ~ \.php$ {
+-        #       include snippets/fastcgi-php.conf;
+-        #
+-        #       # With php-fpm (or other unix sockets):
+-        #       fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+-        #       # With php-cgi (or other tcp sockets):
+-        #       fastcgi_pass 127.0.0.1:9000;
+-        #}
++        location ~ \.php$ {
++                include snippets/fastcgi-php.conf;
++
++                # With php-fpm (or other unix sockets):
++                fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
++                # With php-cgi (or other tcp sockets):
++                fastcgi_pass 127.0.0.1:9000;
++                include fastcgi_params;
++        }
 ```
