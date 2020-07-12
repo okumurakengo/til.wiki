@@ -1,3 +1,7 @@
+- [Ubuntuのバージョン確認 - Qiita](https://qiita.com/glires/items/a2a07565207509af0e83)
+- [vagrantを使用したlaravelの環境構築](https://taroosg.io/laravel-in-vagrant)
+
+
 ```console
 $ vagrant box add bento/ubuntu-20.04
 ==> box: Loading metadata for box 'bento/ubuntu-20.04'
@@ -168,4 +172,12 @@ vagrant@vagrant:~$ systemctl status nginx
 
 Jul 12 17:13:17 vagrant systemd[1]: Starting A high performance web server and a reverse proxy server...
 Jul 12 17:13:17 vagrant systemd[1]: Started A high performance web server and a reverse proxy server.
+
+vagrant@vagrant:~$ sudo apt install php php-cli php-fpm php-json php-pdo php-mysql php-zip php-gd  php-mbstring php-curl php-xml php-pear php-bcmath
+
+vagrant@vagrant:~$ php --version
+PHP 7.4.3 (cli) (built: May 26 2020 12:24:22) ( NTS )
+Copyright (c) The PHP Group
+Zend Engine v3.4.0, Copyright (c) Zend Technologies
+    with Zend OPcache v7.4.3, Copyright (c), by Zend Technologies
 ```
