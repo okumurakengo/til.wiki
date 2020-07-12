@@ -282,4 +282,22 @@ vagrant@vagrant:~$ sudo vim /etc/nginx/sites-available/default
 vagrant@vagrant:~$ sudo service nginx restart
 
 vagrant@vagrant:~$ sudo sh -c "echo '<?php phpinfo();' > /var/www/html/index.php"
+
+vagrant@vagrant:~$ sudo apt install mysql-server
+
+vagrant@vagrant:~$ sudo mysql
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.20-0ubuntu0.20.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+Query OK, 0 rows affected (0.01 sec)
 ```
