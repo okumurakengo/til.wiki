@@ -320,4 +320,20 @@ mysql> show schemas;
 mysql> quit
 Bye
 vagrant@vagrant:~$ 
+
+vagrant@vagrant:~$ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+vagrant@vagrant:~$ php -r "if (hash_file('sha384', 'composer-setup.php') === 'e5325b19b381bfd88ce90a5ddb7823406b2a38cff6bb704b0acc289a09c8128d4a8ce2bbafcd1fcbdc38666422fe2806') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+Installer verified
+vagrant@vagrant:~$ php composer-setup.php
+All settings correct for using Composer
+Downloading...
+
+Composer (version 1.10.8) successfully installed to: /home/vagrant/composer.phar
+Use it: php composer.phar
+
+vagrant@vagrant:~$ php -r "unlink('composer-setup.php');"
+vagrant@vagrant:~$ 
+vagrant@vagrant:~$ sudo mv composer.phar /usr/local/bin/composer
+vagrant@vagrant:~$ composer -V
+Composer version 1.10.8 2020-06-24 21:23:30
 ```
