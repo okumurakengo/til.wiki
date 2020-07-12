@@ -336,4 +336,11 @@ vagrant@vagrant:~$
 vagrant@vagrant:~$ sudo mv composer.phar /usr/local/bin/composer
 vagrant@vagrant:~$ composer -V
 Composer version 1.10.8 2020-06-24 21:23:30
+
+
+vagrant@vagrant:~$ cd /var/www/html/
+vagrant@vagrant:/var/www/html$ 
+
+vagrant@vagrant:/var/www/html$ sudo chmod 777 . #開発環境なので雑に
+vagrant@vagrant:/var/www/html$ composer create-project symfony/website-skeleton symfony #symfonyというフォルダでプロジェクト作成
 ```
