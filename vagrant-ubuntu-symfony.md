@@ -350,6 +350,29 @@ vagrant@vagrant:/var/www/html$ cd symfony/
 http://192.168.33.10/symfony/public/
 
 ```console
+vagrant@vagrant:/var/www/html$ sudo vim /etc/nginx/sites-available/default 
+```
+
+```diff
+-        root /var/www/html;
++        root /var/www/html/symfony/public;
+```
+
+```diff
+         location / {
+                 # First attempt to serve request as file, then
+                 # as directory, then fall back to displaying a 404.
+-                try_files $uri $uri/ =404;
++                # try_files $uri $uri/ =404;
++                try_files $uri $uri/ /index.php;
+         }
+```
+
+```console
+vagrant@vagrant:/var/www/html$ sudo service nginx restart
+```
+
+```console
 vagrant@vagrant:/var/www/html/symfony$ php bin/console make:controller ProductController #コントローラ作成
 ```
 
@@ -375,7 +398,219 @@ class ProductController extends AbstractController
 }
 ```
 
-http://192.168.33.10/symfony/public/product
+http://192.168.33.10/product
 
+```diff:.env
+- DATABASE_URL=mysql://db_user:db_password@127.0.0.1:3306/db_name?serverVersion=5.7
++ DATABASE_URL=mysql://root:root@127.0.0.1:3306/sample?serverVersion=8.0
+```
+
+```console
+vagrant@vagrant:/var/www/html/symfony$ php bin/console make:entity
+
+ Class name of the entity to create or update (e.g. FierceKangaroo):
+ > Product
+
+ created: src/Entity/Product.php
+ created: src/Repository/ProductRepository.php
+ 
+ Entity generated! Now let's add some fields!
+ You can always add more fields later manually or by re-running this command.
+
+ New property name (press <return> to stop adding fields):
+ > name
+
+ Field type (enter ? to see all types) [string]:
+ > string
+
+ Field length [255]:
+ > 255
+
+ Can this field be null in the database (nullable) (yes/no) [no]:
+ > no
+
+ updated: src/Entity/Product.php
+
+ Add another property? Enter the property name (or press <return> to stop adding fields):
+ > price
+
+ Field type (enter ? to see all types) [string]:
+ > integer
+
+ Can this field be null in the database (nullable) (yes/no) [no]:
+ > no
+
+ updated: src/Entity/Product.php
+
+ Add another property? Enter the property name (or press <return> to stop adding fields):
+ > 
+
+
+           
+  Success! 
+           
+
+ Next: When you're ready, create a migration with php bin/console make:migration
+```
+
+```php:src/Entity/Product.php
+<?php
+
+namespace App\Entity;
+
+use App\Repository\ProductRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity(repositoryClass=ProductRepository::class)
+ */
+class Product
+{
+    /**
+     * @ORM\Id()
+     * @ORM\GeneratedValue()
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $price;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getPrice(): ?int
+    {
+        return $this->price;
+    }
+
+    public function setPrice(int $price): self
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+}
+```
+
+```php:src/Repository/ProductRepository.php
+<?php
+
+namespace App\Repository;
+
+use App\Entity\Product;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+/**
+ * @method Product|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Product|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Product[]    findAll()
+ * @method Product[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ */
+class ProductRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Product::class);
+    }
+
+    // /**
+    //  * @return Product[] Returns an array of Product objects
+    //  */
+    /*
+    public function findByExampleField($value)
+    {
+        return $this->createQueryBuilder('p')
+            ->andWhere('p.exampleField = :val')
+            ->setParameter('val', $value)
+            ->orderBy('p.id', 'ASC')
+            ->setMaxResults(10)
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+    */
+
+    /*
+    public function findOneBySomeField($value): ?Product
+    {
+        return $this->createQueryBuilder('p')
+            ->andWhere('p.exampleField = :val')
+            ->setParameter('val', $value)
+            ->getQuery()
+            ->getOneOrNullResult()
+        ;
+    }
+    */
+}
+```
+
+```console
+vagrant@vagrant:/var/www/html/symfony$ php bin/console make:migration
+
+           
+  Success! 
+           
+
+ Next: Review the new migration "src/Migrations/Version20200712195006.php"
+ Then: Run the migration with php bin/console doctrine:migrations:migrate
+ See https://symfony.com/doc/current/bundles/DoctrineMigrationsBundle/index.html
+
+
+
+vagrant@vagrant:/var/www/html/symfony$ php bin/console doctrine:migrations:migrate
+                                                              
+                    Application Migrations                    
+                                                              
+
+WARNING! You are about to execute a database migration that could result in schema changes and data loss. Are you sure you wish to continue? (y/n)y
+Migrating up to 20200712195006 from 0
+
+  ++ migrating 20200712195006
+
+     -> CREATE TABLE product (id INT AUTO_INCREMENT NOT NULL, name VARCHAR(255) NOT NULL, price INT NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB
+
+  ++ migrated (took 52.8ms, used 18M memory)
+
+  ------------------------
+
+  ++ finished in 57ms
+  ++ used 18M memory
+  ++ 1 migrations executed
+  ++ 1 sql queries
+
+
+
+vagrant@vagrant:/var/www/html/symfony$ mysql -uroot -proot sample -e 'show tables;'
+mysql: [Warning] Using a password on the command line interface can be insecure.
++--------------------+
+| Tables_in_sample   |
++--------------------+
+| migration_versions |
+| product            |
++--------------------+
+```
 
 
