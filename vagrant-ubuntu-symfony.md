@@ -628,9 +628,12 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
      public function index()
      {
 +        // 保存
++        $entityManager = $this->getDoctrine()->getManager();
 +        $product = new Product();
-+        $product->setName(null);
-+        $product->setPrice('1999');
++        $product->setName('Keyboard');
++        $product->setPrice(1999);
++        $entityManager->persist($product);
++        $entityManager->flush();
 +
 +        // 取得
 +        $id = 1;
@@ -642,11 +645,10 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
 +                'No product found for id '.$id
 +            );
 +        }
++        dd($product);
 
-+        return new Response('Check out this great product: '.$product->getName());
-
--        return $this->render('product/index.html.twig', [
--            'controller_name' => 'ProductController',
--        ]);
+         return $this->render('product/index.html.twig', [
+             'controller_name' => 'ProductController',
+         ]);
      }
 ```
