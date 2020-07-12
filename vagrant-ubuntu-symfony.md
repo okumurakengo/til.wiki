@@ -109,5 +109,38 @@ To check for new updates run: sudo apt update
 
 This system is built by the Bento project by Chef Software
 More information can be found at https://github.com/chef/bento
-vagrant@vagrant:~$
+
+vagrant@vagrant:~$ sudo ufw disable
+Firewall stopped and disabled on system startup
+
+vagrant@vagrant:~$ sudo apt-get update
+Hit:1 http://archive.ubuntu.com/ubuntu focal InRelease
+Get:2 http://security.ubuntu.com/ubuntu focal-security InRelease [107 kB]
+Get:3 http://archive.ubuntu.com/ubuntu focal-updates InRelease [107 kB]
+Get:4 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [129 kB]
+Get:5 http://archive.ubuntu.com/ubuntu focal-backports InRelease [98.3 kB]
+Get:6 http://security.ubuntu.com/ubuntu focal-security/main i386 Packages [46.2 kB]
+Get:7 http://security.ubuntu.com/ubuntu focal-security/main Translation-en [46.8 kB]
+Get:8 http://security.ubuntu.com/ubuntu focal-security/restricted i386 Packages [6,356 B]
+Get:9 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [25.3 kB]
+Get:10 http://security.ubuntu.com/ubuntu focal-security/restricted Translation-en [6,812 B]
+Get:11 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [37.2 kB]     
+Get:12 http://security.ubuntu.com/ubuntu focal-security/universe i386 Packages [13.0 kB]      
+Get:13 http://security.ubuntu.com/ubuntu focal-security/universe Translation-en [19.6 kB]
+Get:14 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [1,172 B]    
+Get:15 http://archive.ubuntu.com/ubuntu focal-updates/main i386 Packages [125 kB]        
+Get:16 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [240 kB]
+Get:17 http://archive.ubuntu.com/ubuntu focal-updates/main Translation-en [95.2 kB]
+Get:18 http://archive.ubuntu.com/ubuntu focal-updates/restricted i386 Packages [6,356 B]
+Get:19 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [25.3 kB]
+Get:20 http://archive.ubuntu.com/ubuntu focal-updates/restricted Translation-en [6,812 B]
+Get:21 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [126 kB]
+Get:22 http://archive.ubuntu.com/ubuntu focal-updates/universe i386 Packages [67.1 kB]
+Get:23 http://archive.ubuntu.com/ubuntu focal-updates/universe Translation-en [63.3 kB]
+Get:24 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [1,172 B]
+Get:25 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [2,788 B]
+Get:26 http://archive.ubuntu.com/ubuntu focal-backports/universe i386 Packages [1,956 B]
+Get:27 http://archive.ubuntu.com/ubuntu focal-backports/universe Translation-en [1,272 B]
+Fetched 1,406 kB in 3s (506 kB/s) 
+Reading package lists... Done
 ```
