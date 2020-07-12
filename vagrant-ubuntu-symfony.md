@@ -26,5 +26,12 @@ ready to `vagrant up` your first virtual environment! Please read
 the comments in the Vagrantfile as well as documentation on
 `vagrantup.com` for more information on using Vagrant.
 
+$ vi Vagrantfile 
 ```
+
+```diff
+-  # config.vm.network "private_network", ip: "192.168.33.10"
++  config.vm.network "private_network", ip: "192.168.33.10"
+```
+
 
