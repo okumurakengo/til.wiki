@@ -181,4 +181,36 @@ PHP 7.4.3 (cli) (built: May 26 2020 12:24:22) ( NTS )
 Copyright (c) The PHP Group
 Zend Engine v3.4.0, Copyright (c) Zend Technologies
     with Zend OPcache v7.4.3, Copyright (c), by Zend Technologies
+
+vagrant@vagrant:~$ systemctl status php7.4-fpm nginx
+● php7.4-fpm.service - The PHP 7.4 FastCGI Process Manager
+     Loaded: loaded (/lib/systemd/system/php7.4-fpm.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2020-07-12 17:21:31 UTC; 25min ago
+       Docs: man:php-fpm7.4(8)
+    Process: 16921 ExecStartPost=/usr/lib/php/php-fpm-socket-helper install /run/php/php-fpm.sock /etc/php/7.4/fpm/pool.d/>
+   Main PID: 16908 (php-fpm7.4)
+     Status: "Processes active: 0, idle: 2, Requests: 0, slow: 0, Traffic: 0req/sec"
+      Tasks: 3 (limit: 1074)
+     Memory: 9.3M
+     CGroup: /system.slice/php7.4-fpm.service
+             ├─16908 php-fpm: master process (/etc/php/7.4/fpm/php-fpm.conf)
+             ├─16919 php-fpm: pool www
+             └─16920 php-fpm: pool www
+
+Jul 12 17:21:31 vagrant systemd[1]: Starting The PHP 7.4 FastCGI Process Manager...
+Jul 12 17:21:31 vagrant systemd[1]: Started The PHP 7.4 FastCGI Process Manager.
+
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2020-07-12 17:16:00 UTC; 31min ago
+       Docs: man:nginx(8)
+   Main PID: 728 (nginx)
+      Tasks: 2 (limit: 1074)
+     Memory: 13.5M
+     CGroup: /system.slice/nginx.service
+             ├─728 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+             └─729 nginx: worker process
+
+Jul 12 17:16:00 vagrant systemd[1]: Starting A high performance web server and a reverse proxy server...
+Jul 12 17:16:00 vagrant systemd[1]: Started A high performance web server and a reverse proxy server.
 ```
