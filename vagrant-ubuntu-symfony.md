@@ -16,6 +16,6 @@ Enter your choice: 3
     box: Downloading: https://vagrantcloud.com/bento/boxes/ubuntu-20.04/versions/202005.21.0/providers/virtualbox.box
 Download redirected to host: vagrantcloud-files-production.s3.amazonaws.com
 ==> box: Successfully added box 'bento/ubuntu-20.04' (v202005.21.0) for 'virtualbox'!
-kengos-MacBook-Pro:~ kengookumura$ vagrant box list
+$ vagrant box list
 bento/ubuntu-20.04 (virtualbox, 202005.21.0)
 ```
