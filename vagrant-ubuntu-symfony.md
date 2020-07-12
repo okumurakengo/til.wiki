@@ -613,4 +613,40 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
 +--------------------+
 ```
 
+```diff
+  namespace App\Controller;
 
++ use App\Entity\Product;
+  use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+  use Symfony\Component\Routing\Annotation\Route;
+
+  class ProductController extends AbstractController
+  {
+    /**
+     * @Route("/product", name="product")
+     */
+     public function index()
+     {
++        // 保存
++        $product = new Product();
++        $product->setName(null);
++        $product->setPrice('1999');
++
++        // 取得
++        $id = 1;
++        $product = $this->getDoctrine()
++            ->getRepository(Product::class)
++            ->find($id);
++        if (!$product) {
++            throw $this->createNotFoundException(
++                'No product found for id '.$id
++            );
++        }
+
++        return new Response('Check out this great product: '.$product->getName());
+
+-        return $this->render('product/index.html.twig', [
+-            'controller_name' => 'ProductController',
+-        ]);
+     }
+```
