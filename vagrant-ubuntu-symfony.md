@@ -298,6 +298,25 @@ owners.
 
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
-mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'root';
 Query OK, 0 rows affected (0.01 sec)
+
+mysql> create database sample character set utf8mb4 collate utf8mb4_general_ci;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> show schemas;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sample             |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> quit
+Bye
+vagrant@vagrant:~$ 
 ```
