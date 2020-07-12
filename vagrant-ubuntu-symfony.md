@@ -2,6 +2,7 @@
 - [vagrantを使用したlaravelの環境構築](https://taroosg.io/laravel-in-vagrant)
 - [nginx の最新版を Ubuntu 18.04 に apt インストールする](https://xn--o9j8h1c9hb5756dt0ua226amc1a.com/?p=3100)
 - [Ubuntu 18.04にNginx、PHP 7.4、MySQL 5.7をインストールする - Qiita](https://qiita.com/kshiva1126/items/676d939584e0506bb501)
+- [Install MySQL 8 on Ubuntu 20.04 LTS](https://www.techiediaries.com/ubuntu/install-mysql-8-ubuntu-20-04/)
 
 
 ```console
