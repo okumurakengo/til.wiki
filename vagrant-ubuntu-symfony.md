@@ -143,4 +143,29 @@ Get:26 http://archive.ubuntu.com/ubuntu focal-backports/universe i386 Packages [
 Get:27 http://archive.ubuntu.com/ubuntu focal-backports/universe Translation-en [1,272 B]
 Fetched 1,406 kB in 3s (506 kB/s) 
 Reading package lists... Done
+
+vagrant@vagrant:~$ sudo apt install -y nginx
+
+vagrant@vagrant:~$ nginx -v
+nginx version: nginx/1.18.0 (Ubuntu)
+
+vagrant@vagrant:~$ sudo systemctl enable nginx
+Synchronizing state of nginx.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable nginx
+
+vagrant@vagrant:~$ sudo systemctl start nginx
+vagrant@vagrant:~$ systemctl status nginx
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2020-07-12 17:13:17 UTC; 1min 27s ago
+       Docs: man:nginx(8)
+   Main PID: 13900 (nginx)
+      Tasks: 2 (limit: 1074)
+     Memory: 4.5M
+     CGroup: /system.slice/nginx.service
+             ├─13900 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+             └─13901 nginx: worker process
+
+Jul 12 17:13:17 vagrant systemd[1]: Starting A high performance web server and a reverse proxy server...
+Jul 12 17:13:17 vagrant systemd[1]: Started A high performance web server and a reverse proxy server.
 ```
