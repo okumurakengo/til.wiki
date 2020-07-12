@@ -109,3 +109,45 @@ FROM product p0_
 WHERE
     p0_.id = 1;
 ```
+
+---
+
+config/packages/doctrine.yamlにこれを追加
+　
+
+type: yml
+dir: '%kernel.project_dir%/src/Resources/config/doctrine'
+
+Category.orm.ymlを作成
+
+```yml
+App\Entity\Category:
+    type: entity
+    repositoryClass: App\Repository\CategoryRepository
+    id:
+      id:
+        type: integer
+        generator:
+          strategy: AUTO
+        nullable: false
+    fields:
+      name:
+        type: string
+        length: 255
+        nullable: false
+    oneToMany:
+        products:
+            targetEntity: App\Entity\Product
+            mappedBy: category
+```
+
+php bin/console make:entity --regenerate
+
+でエンティティとリポジトリが字どうせ制される
+
+対話式の生成コマンドはアノテーションでしか使えないので、ymlで設定描く場合は自分で
+
+参考
+https://symfony.com/doc/current/doctrine/associations.html
+https://www.doctrine-project.org/projects/doctrine-orm/en/2.7/reference/yaml-mapping.html#yaml-mapping
+
