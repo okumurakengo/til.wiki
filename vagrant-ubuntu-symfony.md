@@ -279,4 +279,6 @@ vagrant@vagrant:~$ sudo vim /etc/nginx/sites-available/default
 
 ```console
 vagrant@vagrant:~$ sudo service nginx restart
+
+vagrant@vagrant:~$ sudo sh -c "echo '<?php phpinfo();' > /var/www/html/index.php"
 ```
