@@ -16,6 +16,15 @@ Enter your choice: 3
     box: Downloading: https://vagrantcloud.com/bento/boxes/ubuntu-20.04/versions/202005.21.0/providers/virtualbox.box
 Download redirected to host: vagrantcloud-files-production.s3.amazonaws.com
 ==> box: Successfully added box 'bento/ubuntu-20.04' (v202005.21.0) for 'virtualbox'!
+
 $ vagrant box list
 bento/ubuntu-20.04 (virtualbox, 202005.21.0)
+
+$ vagrant init bento/ubuntu-20.04
+A `Vagrantfile` has been placed in this directory. You are now
+ready to `vagrant up` your first virtual environment! Please read
+the comments in the Vagrantfile as well as documentation on
+`vagrantup.com` for more information on using Vagrant.
+
 ```
+
