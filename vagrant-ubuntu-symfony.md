@@ -73,4 +73,41 @@ Bringing machine 'default' up with 'virtualbox' provider...
 ==> default: Configuring and enabling network interfaces...
 ==> default: Mounting shared folders...
     default: /vagrant => /Users/kengookumura/dev/tmp/vagrant/05_symfony
+
+$ vagrant status
+Current machine states:
+
+default                   running (virtualbox)
+
+The VM is running. To stop this VM, you can run `vagrant halt` to
+shut it down forcefully, or you can run `vagrant suspend` to simply
+suspend the virtual machine. In either case, to restart it again,
+simply run `vagrant up`.
+
+$ vagrant ssh
+Welcome to Ubuntu 20.04 LTS (GNU/Linux 5.4.0-31-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  System information as of Sun 12 Jul 2020 04:59:47 PM UTC
+
+  System load:  0.13              Processes:             107
+  Usage of /:   2.5% of 61.31GB   Users logged in:       0
+  Memory usage: 14%               IPv4 address for eth0: 10.0.2.15
+  Swap usage:   0%                IPv4 address for eth1: 192.168.33.10
+
+
+0 updates can be installed immediately.
+0 of these updates are security updates.
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+vagrant@vagrant:~$
 ```
