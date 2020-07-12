@@ -343,4 +343,39 @@ vagrant@vagrant:/var/www/html$
 
 vagrant@vagrant:/var/www/html$ sudo chmod 777 . #開発環境なので雑に
 vagrant@vagrant:/var/www/html$ composer create-project symfony/website-skeleton symfony #symfonyというフォルダでプロジェクト作成
+vagrant@vagrant:/var/www/html$ composer create-project symfony/website-skeleton:^5.1 symfony #バージョン指定する場合
+vagrant@vagrant:/var/www/html$ cd symfony/
 ```
+
+http://192.168.33.10/symfony/public/
+
+```console
+vagrant@vagrant:/var/www/html/symfony$ php bin/console make:controller ProductController #コントローラ作成
+```
+
+```php:src/Controller/ProductController.php
+<?php
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Routing\Annotation\Route;
+
+class ProductController extends AbstractController
+{
+    /**
+     * @Route("/product", name="product")
+     */
+    public function index()
+    {
+        return $this->render('product/index.html.twig', [
+            'controller_name' => 'ProductController',
+        ]);
+    }
+}
+```
+
+http://192.168.33.10/symfony/public/product
+
+
+
