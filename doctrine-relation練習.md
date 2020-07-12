@@ -77,3 +77,35 @@ class Product
         $entityManager->persist($product);
         $entityManager->flush();
 ```
+
+---
+
+```php
+    public function findOneByIdJoinedToCategory($productId)
+    {
+        $entityManager = $this->getEntityManager();
+
+        $query = $entityManager->createQuery(
+            'SELECT p, c
+            FROM App\Entity\Product p
+            INNER JOIN p.category c
+            WHERE p.id = :id'
+        )->setParameter('id', $productId);
+
+        return $query->getOneOrNullResult();
+    }
+```
+
+```sql
+SELECT 
+    p0_.id AS id_0,
+    p0_.name AS name_1,
+    p0_.prise AS prise_2,
+    c1_.id AS id_3,
+    c1_.name AS name_4,
+    p0_.category_id AS category_id_5
+FROM product p0_
+        INNER JOIN category c1_ ON p0_.category_id = c1_.id
+WHERE
+    p0_.id = 1;
+```
