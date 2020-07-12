@@ -276,3 +276,7 @@ vagrant@vagrant:~$ sudo vim /etc/nginx/sites-available/default
 +                include fastcgi_params;
 +        }
 ```
+
+```console
+vagrant@vagrant:~$ sudo service nginx restart
+```
