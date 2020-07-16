@@ -114,9 +114,10 @@ WHERE
 
 config/packages/doctrine.yamlにこれを追加
 　
-
+```
 type: yml
 dir: '%kernel.project_dir%/src/Resources/config/doctrine'
+```
 
 Category.orm.ymlを作成
 
@@ -139,6 +140,33 @@ App\Entity\Category:
         products:
             targetEntity: App\Entity\Product
             mappedBy: category
+```
+
+myapp/src/Resources/config/doctrine/Product.orm.yml
+
+```yml
+App\Entity\Product:
+    type: entity
+    repositoryClass: App\Repository\ProductRepository
+    id:
+      id:
+        type: integer
+        generator:
+          strategy: AUTO
+    fields:
+      name:
+        type: string
+        length: 255
+        nullable: false
+      price:
+        type: string
+        nullable: false
+    manyToOne:
+        category:
+            targetEntity: App\Entity\Category
+            inversedBy: products
+            joinColumn:
+                nullable: false
 ```
 
 php bin/console make:entity --regenerate
