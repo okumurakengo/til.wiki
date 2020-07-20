@@ -39,3 +39,14 @@ CFLAGS=-I/usr/include/openssl LDFLAGS=-L/usr/lib pyenv install -v 3.8.3
   537  python -V
 ```
 
+---
+
+```
+docker image pull registry
+docker container run -d -p 5000:5000 --name registry registry
+docker image tag docker-science localhost:5000/docker-jupyter
+docker image push localhost:5000/docker-jupyter
+docker image rm localhost:5000/docker-jupyter
+docker image rm docker-science
+docker image pull localhost:5000/docker-jupyter
+```
