@@ -10,3 +10,15 @@ print("Great!" if score > 80 else "so so ...")
 #print("Great!" if score > 80) SyntaxError
 #print("Great!" if score > 80 "Good!" elif score > 60 else "so so ...") SyntaxError
 ```
+
+```py
+i = 0
+
+while i < 10:
+    if i == 5:
+        break
+    print(i)
+    i += 1
+else:
+    print("end")
+```
