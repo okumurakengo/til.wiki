@@ -41,3 +41,19 @@ say_hi("bob", 21)
 say_hi("steve")
 say_hi(age = 18, name = "carol")
 ```
+
+```py
+def say_hi():
+    return "hi"
+
+msg = say_hi()
+print(msg)
+```
+
+```py
+def say_hi():
+    pass
+
+msg = say_hi()
+print(msg)
+```
