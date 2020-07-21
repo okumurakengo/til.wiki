@@ -120,7 +120,8 @@ class AdminUser(User):
         self.age = age
     def say_hello(self):
         print("hello {0} ({1})".format(self.name, self.age))
-
+    def say_hi(self):
+        print("[admin]hi {0}".format(self.name))
 
 tom = AdminUser("tom", 23)
 print(tom.name)
