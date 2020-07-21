@@ -235,3 +235,16 @@ print(list((1, 3, 5)))
 print(tuple([1, 3, 5]))
 ```
 
+```py
+#タプル
+
+scores = [40, 50, 70, 90, 60]
+print(scores[1:4])
+print(scores[:2])
+print(scores[3:])
+print(scores[-3:])
+
+s = "hello"
+print(s[1:4])
+```
+
