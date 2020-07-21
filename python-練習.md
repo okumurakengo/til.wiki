@@ -57,3 +57,14 @@ def say_hi():
 msg = say_hi()
 print(msg)
 ```
+
+```py
+msg = "hello"
+
+def say_hi():
+    msg = "hi"
+    print(msg)
+
+say_hi()
+print(msg)
+```
