@@ -280,5 +280,26 @@ for key, value in sales.items():
     print("{0}: {1}".format(key, value))
 ```
 
+```py
+#イテレータ
+scores = [40, 50, 70, 90, 60]
+it = iter(scores)
+print(next(it))
+print(next(it))
+print("hello")
+print(next(it))
+
+def get_inifinite():
+    i = 0
+    while True:
+        yield i * 2
+        i += 1
+
+g = get_inifinite()
+print(next(g))
+print(next(g))
+print(next(g))
+```
+
 
 
