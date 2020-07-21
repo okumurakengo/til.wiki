@@ -151,6 +151,8 @@ c.say_b()
 c.say_hi()
 ```
 
+---
+
 ```py
 # import mypackage.user
 # import mypackage.user as mymodule
@@ -183,3 +185,5 @@ class AdminUser(User):
 ```py
 # mypackage/__init__.py
 ```
+
+---
