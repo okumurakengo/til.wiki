@@ -151,3 +151,35 @@ c.say_b()
 c.say_hi()
 ```
 
+```py
+# import mypackage.user
+# import mypackage.user as mymodule
+from mypackage.user import AdminUser
+
+tom = AdminUser("tom", 23)
+print(tom.name)
+tom.say_hi()
+tom.say_hello()
+```
+
+```py
+# mypackage/user.py
+class User:
+    def __init__(self, name):
+        self.name = name
+    def say_hi(self):
+        print("hi {0}".format(self.name))
+
+class AdminUser(User):
+    def __init__(self, name, age):
+        super().__init__(name)
+        self.age = age
+    def say_hello(self):
+        print("hello {0} ({1})".format(self.name, self.age))
+    def say_hi(self):
+        print("[admin]hi {0}".format(self.name))
+```
+
+```py
+# mypackage/__init__.py
+```
