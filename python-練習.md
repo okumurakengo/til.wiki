@@ -33,9 +33,11 @@ else:
 ```
 
 ```py
-def say_hi(name, age):
-    print("hi {0} ({1})".format(name, age))
+def say_hi(name, age = 20):
+    retur
 
 say_hi("tom", 23)
-say_hi("tom", 21)
+say_hi("bob", 21)
+say_hi("steve")
+say_hi(age = 18, name = "carol")
 ```
