@@ -31,3 +31,11 @@ for i in range(10):
 else:
     print("end")
 ```
+
+```py
+def say_hi(name, age):
+    print("hi {0} ({1})".format(name, age))
+
+say_hi("tom", 23)
+say_hi("tom", 21)
+```
