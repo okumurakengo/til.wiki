@@ -35,28 +35,6 @@ $ docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag 
 
 ---
 
-```
-$ docker container run --name db -v $PWD/sql:/docker-entrypoint-initdb.d -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=sample -d mysql
-c380839e9528e967c33221fc6063c14d839c31db4bbf677da36bd943b5029714
-$ docker exec db mysql -uroot -proot -Dsample -e'select * from a'
-mysql: [Warning] Using a password on the command line interface can be insecure.
-num
-1
-2
-5
-7
-10
-11
-21
-```
-
-sql/init.sql
-
-```
-create table a (num int);
-insert into a values(1),(2),(5),(7),(10),(11),(21);
-```
-
 # Quick reference
 
 # Supported tags and respective Dockerfile links
@@ -115,6 +93,30 @@ $ docker run --name some-mysql -e MYSQL_ROOT_PASSWORD_FILE=/run/secrets/mysql-ro
 ```
 
 動作未確認
+
+# Initializing a fresh instance
+
+```
+$ docker container run --name db -v $PWD/sql:/docker-entrypoint-initdb.d -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=sample -d mysql
+c380839e9528e967c33221fc6063c14d839c31db4bbf677da36bd943b5029714
+$ docker exec db mysql -uroot -proot -Dsample -e'select * from a'
+mysql: [Warning] Using a password on the command line interface can be insecure.
+num
+1
+2
+5
+7
+10
+11
+21
+```
+
+sql/init.sql
+
+```
+create table a (num int);
+insert into a values(1),(2),(5),(7),(10),(11),(21);
+```
 
 
 
