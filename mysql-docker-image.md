@@ -118,6 +118,13 @@ create table a (num int);
 insert into a values(1),(2),(5),(7),(10),(11),(21);
 ```
 
+# Caveats
+
+## Where to Store Data
+
+```
+docker container run --name db -v $PWD/db:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=sample -d mysql
+```
 
 
 
