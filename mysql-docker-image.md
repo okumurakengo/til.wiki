@@ -36,3 +36,11 @@ $ docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag 
 # Quick reference
 
 # Supported tags and respective Dockerfile links
+
+
+---
+
+# 4.9 Environment Variables
+
+https://dev.mysql.com/doc/refman/5.7/en/environment-variables.html
+
