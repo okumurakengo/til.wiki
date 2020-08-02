@@ -37,6 +37,53 @@ $ docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:tag 
 
 # Supported tags and respective Dockerfile links
 
+# Environment Variables
+
+## `MYSQL_ROOT_PASSWORD`
+
+この変数は必須であり、MySQLルートスーパーユーザーアカウントに設定されるパスワードを指定
+
+## `MYSQL_DATABASE`
+
+この変数はオプションで、イメージの起動時に作成するデータベースの名前を指定することができます。
+ユーザ/パスワードが指定されている場合 (下記参照)、そのユーザはこのデータベースへのスーパーユーザアクセス (GRANT ALLに対応) を許可されます。
+
+## `MYSQL_USER`, `MYSQL_PASSWORD`
+
+これらの変数はオプションで、新しいユーザーを作成したり、そのユーザーのパスワードを設定したりするために使用されます。
+このユーザーには、MYSQL_DATABASE 変数で指定されたデータベースのスーパーユーザー権限（上記参照）が付与されます。
+ユーザーを作成するには、両方の変数が必要です。
+
+ルート・スーパーユーザーを作成するためにこのメカニズムを使用する必要はないことに注意してください。
+
+## `MYSQL_ALLOW_EMPTY_PASSWORD`
+
+これはオプションの変数です。
+yes のような空でない値を設定すると、root ユーザの空白のパスワードでコンテナを起動することができます。
+注意: この変数を yes に設定すると、MySQL インスタンスが完全に保護されなくなり、誰でも完全なスーパーユーザアクセスが可能になるため、本当に何をしているのかわからない場合以外は、この変数を yes に設定することは推奨されません。
+
+// todo MYSQL_ROOT_PASSWORD は必須だけど、併用したらどっちになる？
+
+## `MYSQL_RANDOM_ROOT_PASSWORD`
+
+これはオプションの変数です。yes のような空でない値を設定すると、ルートユーザのためのランダムな初期パスワードを生成します (pwgen を使用して)。生成されたルートパスワードは標準出力に出力されます (GENERATED ROOT PASSWORD: ....)。
+
+// todo MYSQL_ROOT_PASSWORD は必須だけど、併用したらどっちになる？
+
+## `MYSQL_ONETIME_PASSWORD`
+
+ルート（MYSQL_USERで指定されたユーザーではありません！）ユーザーをinitが完了した時点で期限切れになるように設定し、初回ログイン時にパスワードの変更を強制します。
+空でない値を指定すると、この設定が有効になります。注: この機能は MySQL 5.6+ でのみサポートされています。
+MySQL 5.5でこのオプションを使用すると、初期化時に適切なエラーがスローされます。
+
+// todo
+
+## `MYSQL_INITDB_SKIP_TZINFO`
+
+
+
+
+
 
 ---
 
