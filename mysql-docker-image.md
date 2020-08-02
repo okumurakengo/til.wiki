@@ -80,6 +80,17 @@ MySQL 5.5でこのオプションを使用すると、初期化時に適切な�
 
 ## `MYSQL_INITDB_SKIP_TZINFO`
 
+# Docker Secrets
+
+環境変数を介して機密情報を渡す代わりに、_FILEを前にリストされた環境変数に追加して、初期化スクリプトがコンテナ内に存在するファイルからそれらの変数の値をロードするようにすることができます。
+特に、/run/secrets/<secret_name>ファイルに保存されているDockerの秘密ファイルからパスワードをロードするために使用することができます。
+例えば、以下のようになります。
+
+```
+$ docker run --name some-mysql -e MYSQL_ROOT_PASSWORD_FILE=/run/secrets/mysql-root -d mysql:tag
+```
+
+動作未確認
 
 
 
