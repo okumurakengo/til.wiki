@@ -114,9 +114,14 @@ WHERE
 
 config/packages/doctrine.yamlにこれを追加
 　
-```
-type: yml
-dir: '%kernel.project_dir%/src/Resources/config/doctrine'
+```yml
+        mappings:
+            App:
+                is_bundle: false
+                type: yml
+                dir: '%kernel.project_dir%/src/Resources/config/doctrine/'
+                prefix: 'App\Entity'
+                alias: App
 ```
 
 Category.orm.ymlを作成
