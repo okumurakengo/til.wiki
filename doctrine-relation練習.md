@@ -176,6 +176,12 @@ App\Entity\Product:
 
 php bin/console make:entity --regenerate
 
+```
+docker-compose exec php php bin/console make:entity --regenerate
+docker-compose exec php php bin/console make:migration
+docker-compose exec php php bin/console doctrine:migrations:migrate
+```
+
 でエンティティとリポジトリが字どうせ制される
 
 対話式の生成コマンドはアノテーションでしか使えないので、ymlで設定描く場合は自分で
