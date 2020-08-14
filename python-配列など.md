@@ -16,6 +16,23 @@ print(enemy[1])
 print(enemy[2])
 ```
 
+```py
+scores = [40, 50]
+print(scores[0])
+scores[0] = 45
+print(len(scores))
+scores.append(100)
+print(scores)
+```
+
+```py
+for score in scores:
+    print(score)
+
+for i, score in enumerate(scores):
+    print(f"{i} {score}")
+```
+
 - タプル
 
 ```py
