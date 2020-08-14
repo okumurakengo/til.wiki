@@ -92,3 +92,19 @@ print(c & b) #積集合
 print(c - d) #差集合
 ```
 
+- 辞書型
+
+```py
+sales = {"taguchi": 200, "fkoji": 400}
+print(sales["taguchi"])
+sales["taguchi"] = 300
+print(sales)
+sales["dotinstall"] = 500
+print(sales)
+del(sales["fkoji"])
+print(sales)
+
+for key, value in sales.items():
+    print(f"{key} {value}")
+```
+
