@@ -71,3 +71,24 @@ print(list((1, 2, 3)))
 
 ---
 
+- 集合型
+
+```py
+a = set([5, 4, 8, 5])
+b = {5, 3, 8, 5}
+
+print(b)
+print(5 in b)
+b.add(2)
+print(b)
+b.remove(3)
+print(b)
+print(len(b))
+
+c = {1, 3, 5, 8}
+d = {3, 5, 8, 9}
+print(c | d) #和集合
+print(c & b) #積集合
+print(c - d) #差集合
+```
+
